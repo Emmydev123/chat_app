@@ -1,0 +1,21 @@
+name: Deploy Obigho
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull, build, and restart Obigho
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            cd ~/obigho
+            GIT_SSH_COMMAND="ssh -i ~/.ssh/obigho" git pull origin main
+            go build -o server .
+            pm2 restart obigho
