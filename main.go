@@ -77,13 +77,20 @@ func broadcast(room string, data []byte) {
 	}
 }
 
-func main() {
+func newMux() *http.ServeMux {
 	mux := http.NewServeMux()
 
 	// Set up our routes (same structure as the Rust server)
 	mux.HandleFunc("GET /ws/{room}", wsHandler)
 	mux.HandleFunc("GET /health", healthCheck)
+	mux.HandleFunc("GET /test", testHandler)
 	mux.Handle("/", http.FileServer(http.Dir("public")))
+
+	return mux
+}
+
+func main() {
+	mux := newMux()
 
 	// Read PORT from environment, or default to 8080
 	port := os.Getenv("PORT")
@@ -116,6 +123,10 @@ func withCORS(next http.Handler) http.Handler {
 
 func healthCheck(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte("OK"))
+}
+
+func testHandler(w http.ResponseWriter, r *http.Request) {
+	_, _ = w.Write([]byte("hello world"))
 }
 
 // Called when a user connects to /ws/{room}?username=...

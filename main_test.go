@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -12,11 +13,7 @@ import (
 )
 
 func newTestChatServer() *httptest.Server {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /ws/{room}", wsHandler)
-	mux.HandleFunc("GET /health", healthCheck)
-	mux.Handle("/", http.FileServer(http.Dir("public")))
-	return httptest.NewServer(withCORS(mux))
+	return httptest.NewServer(withCORS(newMux()))
 }
 
 func dialWS(t *testing.T, baseURL, room, username string) *websocket.Conn {
@@ -237,6 +234,28 @@ func TestWebSocketHealthAndBurstDelivery(t *testing.T) {
 		if msg.MsgType != "chat" || msg.Content != "burst" {
 			t.Fatalf("burst message %d mismatch: %+v", i, msg)
 		}
+	}
+}
+
+func TestTestRoute(t *testing.T) {
+	srv := newTestChatServer()
+	defer srv.Close()
+
+	resp, err := http.Get(srv.URL + "/test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("expected 200 OK from /test, got %d", resp.StatusCode)
+	}
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(body) != "hello world" {
+		t.Fatalf("expected %q, got %q", "hello world", string(body))
 	}
 }
 
