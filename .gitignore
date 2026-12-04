@@ -1,0 +1,6 @@
+chat-go
+chat-go.exe
+*.exe
+.env
+.env.local
+*.log

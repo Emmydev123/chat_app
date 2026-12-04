@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login / Username Screen -->
+  <div id="join-screen" class="join-screen">
+    <div class="join-box">
+      <h1>Chat</h1>
+      <p id="join-status" class="status-text">Connecting...</p>
+
+      <form id="join-form">
+        <label for="username-input">Username</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Enter your name"
+          maxlength="24"
+          autocomplete="off"
+          required
+        />
+        <p id="join-error" class="error-text hidden"></p>
+        <button id="join-btn" type="submit" disabled>Join</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Chat Layout -->
+  <div id="chat-app" class="chat-app hidden">
+    <!-- Left Sidebar: Rooms and Online Users -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Chat</h2>
+        <span id="conn-status" class="badge online">Online</span>
+      </div>
+
+      <div class="sidebar-group">
+        <h3>Rooms</h3>
+        <ul id="room-list" class="nav-list"></ul>
+      </div>
+
+      <div class="sidebar-group users-group">
+        <h3>Online Users (<span id="online-count">0</span>)</h3>
+        <ul id="user-list" class="nav-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="me-username">—</span>
+        <button id="leave-btn" type="button" class="btn-leave">Leave</button>
+      </div>
+    </aside>
+
+    <!-- Right Area: Active Conversation -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <h2 id="chat-title">#general</h2>
+        <p id="chat-subtitle" class="subtitle">Group chat</p>
+      </header>
+
+      <div id="disconnect-banner" class="disconnect-banner hidden">
+        <span>Disconnected from server.</span>
+        <button id="reconnect-btn" type="button">Reconnect</button>
+      </div>
+
+      <section id="messages" class="messages"></section>
+
+      <form id="message-form" class="composer" autocomplete="off">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Type a message..."
+          maxlength="2000"
+        />
+        <button id="send-btn" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
