@@ -88,7 +88,7 @@ func main() {
 	// Read PORT from environment, or default to 8080
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		port = "9090"
 	}
 
 	addr := "0.0.0.0:" + port
